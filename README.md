@@ -99,3 +99,15 @@ API.
 This software is released under the GPL-3.0 license.
 
 **In addition, any downstream projects not affiliated with `MetaCubeX` shall not contain the word `mihomo` in their names.**
+
+<!-- acervo-indice:inicio (gerado por gera_readme_ps5.py, plano atrio#21105; não edite à mão) -->
+## Índice do acervo
+
+Gerado em código (gera_readme_ps5.py, plano atrio#21105): cada pasta grande tem um README.md com todos os .md dela; os demais .md aparecem aqui.
+
+### Documentos da raiz e das pastas pequenas
+
+- [test/README.md](test/README.md)
+- [transport/kcptun/LICENSE.md](transport/kcptun/LICENSE.md)
+- [transport/shadowsocks/README.md](transport/shadowsocks/README.md)
+<!-- acervo-indice:fim -->
