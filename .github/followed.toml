@@ -1,0 +1,20 @@
+# The project that this fork builds on, and what of it was read and not taken.
+#
+# taken_in  files that name in 40 digits the commits that were taken.  quiet  files that need no reader.
+# areas     the order of the list.  read_within_days  the job fails when the list waits longer.
+# left      a commit that was read and not taken: `later` keeps it in sight, `declined` does not.
+# The fields are those of guizo/docs/UPSTREAMS.md, in the repository of the tool.
+
+schema = 1
+quiet = ["*.md", ".github/", "docs/"]
+areas = ["adapter/", "tunnel/", "dns/", "transport/", "listener/", "component/", "config/", "hub/"]
+read_within_days = 30
+
+[base]
+repo = "MetaCubeX/mihomo"
+commit = "94b13aed49b8dc41973e4bb3f721c5fa2c5c5c1f"
+
+[[followed]]
+repo = "MetaCubeX/mihomo"
+branch = "Alpha"
+why = "The project that this fork builds on. The fork adds a load balance strategy and a fix for Windows on top of it."
