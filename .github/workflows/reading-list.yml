@@ -1,0 +1,52 @@
+# The commits of the projects beside this one that nobody has read yet, once a week, in the summary of the run.
+# .github/followed.toml says whom to follow and what was read and not taken. .github/followed.json holds how
+# far the list was read, and moves with `follow --mark` in a reviewed pull request. The tool is that of Guizo
+# (guizo/tools, Python's standard library alone), at a commit that is written here and nowhere else.
+name: reading-list
+
+on:
+  schedule:
+    - cron: "23 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reading-list
+  cancel-in-progress: false
+
+jobs:
+  follow:
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the patches of the fork's own commits are compared with those of the base
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: cfigueiroa/guizo
+          # Set this to the commit of Guizo's main that brought `follow`. With the zeros the job stops here.
+          ref: "2011756153b19e80b161f313b94a7dc8a9acc8f6"
+          path: .guizo
+          sparse-checkout: guizo/tools
+          persist-credentials: false
+      - name: Write the reading list
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OUT: ${{ runner.temp }}/reading-list
+          OBJECTS: ${{ runner.temp }}/objects.git
+        run: |
+          mkdir -p "$OUT" "$(dirname "$OBJECTS")"
+          status=0
+          python3 .guizo/guizo/tools/run.py --root . follow --file .github/followed.toml --marks .github/followed.json --objects "$OBJECTS" --out "$OUT/list.json" --markdown "$OUT/list.md" > /dev/null || status=$?
+          if [ -f "$OUT/list.md" ]; then cat "$OUT/list.md" >> "$GITHUB_STEP_SUMMARY"; fi
+          exit "$status"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: reading-list-${{ github.run_id }}
+          path: ${{ runner.temp }}/reading-list
+          retention-days: 30
