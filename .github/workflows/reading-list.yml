@@ -29,7 +29,7 @@ jobs:
         with:
           repository: cfigueiroa/guizo
           # Set this to the commit of Guizo's main that brought `follow`. With the zeros the job stops here.
-          ref: "0000000000000000000000000000000000000000"
+          ref: "2011756153b19e80b161f313b94a7dc8a9acc8f6"
           path: .guizo
           sparse-checkout: guizo/tools
           persist-credentials: false
